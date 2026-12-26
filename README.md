@@ -11,19 +11,3 @@
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/seyed-pouria-kamali-443376183/)
 
 </div>
-
----
-
-## ⚡ About Me
-
-```yaml
-Name: Seyed Pouria Kamali
-Location: Germany
-Role: IT Systems Integration Trainee
-Focus:
-  - System Administration
-  - Network Infrastructure
-  - Defensive Cybersecurity
-  - Cloud Computing
-  - Artificial Intelligence
-  - Automation
