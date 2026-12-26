@@ -1,17 +1,19 @@
+<p align="center"><strong>English</strong> &nbsp; · &nbsp; <a href="https://github.com/SP-313/SP-313/blob/main/Deutsch.md">Deutsch</a> &nbsp; · &nbsp; <a href="https://github.com/SP-313/SP-313/blob/main/Persian.md">فارسی</a></p>
+
 <p align="center">
   <img width="100%" src="Assets/sp313/header.png" alt="SP-313 · Red Team Lab"/>
 </p>
 
 # Seyed Pouria Kamali
 
-**Industrial monitoring · IT systems integration · Red team training**  
+**Industrial monitoring · IT systems integration · Red team training**<br>
 North Rhine-Westphalia, Germany · [LinkedIn](https://www.linkedin.com/in/seyed-pouria-kamali-443376183/)
 
 [Field experience](#field-experience) · [Troubleshooting](#troubleshooting) · [Projects](#projects) · [Security lab](#security-lab)
 
-I came to IT through industrial safety. At refineries across Europe, I installed cameras and chemical sensors, worked on their network connections and operated the monitoring systems crews relied on during a shift.
+I came to IT through industrial safety. At refineries across Europe, I installed cameras and chemical sensors, worked on their network connections and operated the monitoring systems that crews relied on during their shifts.
 
-Today I'm retraining as a **Fachinformatiker für Systemintegration** at IBB in Recklinghausen. I build Windows diagnostic tools, administer Linux infrastructure and study security in controlled labs.
+I'm currently training as an **IT systems integration specialist** at IBB in Recklinghausen. I build Windows diagnostic tools, manage Linux servers and study security in controlled labs.
 
 ## Field experience
 
@@ -188,3 +190,5 @@ I use TryHackMe and personal virtual machines for red team training. I study Win
 ---
 
 **SP-313** &nbsp; / &nbsp; [Connect on LinkedIn](https://www.linkedin.com/in/seyed-pouria-kamali-443376183/)
+
+<p align="center"><strong>English</strong> &nbsp; · &nbsp; <a href="https://github.com/SP-313/SP-313/blob/main/Deutsch.md">Deutsch</a> &nbsp; · &nbsp; <a href="https://github.com/SP-313/SP-313/blob/main/Persian.md">فارسی</a></p>
