@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="100%" src="assets/sp313/header.png" alt="SP-313 · Red Team Lab"/>
+  <img width="100%" src="Assets/sp313/header.png" alt="SP-313 · Red Team Lab"/>
 </p>
 
 # Seyed Pouria Kamali
@@ -23,7 +23,7 @@ Today I'm retraining as a **Fachinformatiker für Systemintegration** at IBB in 
 - **Operations** — Operated monitoring systems, performed gas analysis and monitored conditions during industrial work.
 - **Supervision** — Coordinated personnel, supervised work in progress and carried out fire watch and safety watch duties.
 
-<img width="100%" src="assets/sp313/monitoring.svg" alt="Illustrative signal path from field equipment through a network to an operator display">
+<img width="100%" src="Assets/sp313/monitoring.svg" alt="Illustrative signal path from field equipment through a network to an operator display">
 
 One lesson from the field still shapes how I troubleshoot. A camera can be connected while the operator still has no usable picture. I check the result at the point where someone relies on it.
 
@@ -35,7 +35,7 @@ Chrome and Steam lost connectivity while other apps stayed connected. A reboot r
 
 `nslookup` returned an address. The same hostname failed in `curl`. I repeated the HTTPS request with the address supplied explicitly.
 
-<img width="100%" src="assets/sp313/terminal.svg" alt="Diagnostic result · HTTPS returned HTTP 200 with the address supplied">
+<img width="100%" src="Assets/sp313/terminal.svg" alt="Diagnostic result · HTTPS returned HTTP 200 with the address supplied">
 
 That isolated a difference in name resolution. Connectivity returned after I closed MSI Center, restarted two related services and cleared the DNS cache. Because I changed several things at once, I couldn't attribute the recovery to one of them.
 
@@ -102,19 +102,19 @@ After the vendor replaced a faulty CPU and fan and updated the BIOS, I checked t
 
 ## Projects
 
-<img width="100%" src="assets/sp313/project-1.svg" alt="pm-orchestrator · Developer tooling · Python / MCP / Git worktrees">
+<img width="100%" src="Assets/sp313/project-1.svg" alt="pm-orchestrator · Developer tooling · Python / MCP / Git worktrees">
 
 I built a local orchestrator that assigns tasks to specialist agents, separates changes in Git worktrees and routes results to an independent reviewer. A VS Code extension and dashboard track the work.
 
 In v0.3.1 I tested parallel Python and .NET workflows, specialist selection and model unloading. **54 regression tests and 3 JavaScript tests passed.** Recovery after interrupted work is an ongoing focus.
 
-<img width="100%" src="assets/sp313/project-2.svg" alt="Black Glass · Windows desktop · C# / WPF / Windows 10 + 11">
+<img width="100%" src="Assets/sp313/project-2.svg" alt="Black Glass · Windows desktop · C# / WPF / Windows 10 + 11">
 
 I built a bilingual English and German interface that detects the Windows version and architecture and previews themes, wallpapers and icons.
 
 The first pass checked **104 assets**. All **6 baseline tests and 12 WPF tests** passed. Full installation, repair and rollback still need verification on both Windows versions.
 
-<img width="100%" src="assets/sp313/project-3.svg" alt="ATLAS · Cloud AI coordination · Node.js / SQLite / SSE">
+<img width="100%" src="Assets/sp313/project-3.svg" alt="ATLAS · Cloud AI coordination · Node.js / SQLite / SSE">
 
 I adapted Agent Office to coordinate AI providers. The prototype saves workflow state in SQLite, streams updates to a 3D office and includes controls for restricting paid requests.
 
@@ -123,7 +123,7 @@ Live provider integration and voice workflows still need end-to-end testing.
 <details>
 <summary><strong>MACHINE · Local AI foundation</strong></summary>
 
-<img width="100%" src="assets/sp313/project-4.svg" alt="MACHINE · Local AI foundation · Python / JSON / JSONL">
+<img width="100%" src="Assets/sp313/project-4.svg" alt="MACHINE · Local AI foundation · Python / JSON / JSONL">
 
 I built a CLI that keeps a persistent identity, stores missions in JSON and records events in a JSONL history.
 
@@ -134,7 +134,7 @@ I verified startup and status reporting. The CLI provides a foundation for exper
 <details>
 <summary><strong>SENTINEL · Security reporting</strong></summary>
 
-<img width="100%" src="assets/sp313/project-5.svg" alt="SENTINEL · Security reporting · Python / Configuration schemas">
+<img width="100%" src="Assets/sp313/project-5.svg" alt="SENTINEL · Security reporting · Python / Configuration schemas">
 
 I defined a modular reporting framework and documented its requirements, configuration schemas and architecture decisions.
 
@@ -145,7 +145,7 @@ I set up the Python environment. The reporting modules are still in development.
 <details>
 <summary><strong>ScriptHealth · Windows diagnostics</strong></summary>
 
-<img width="100%" src="assets/sp313/project-6.svg" alt="ScriptHealth · Windows diagnostics · .NET / Windows">
+<img width="100%" src="Assets/sp313/project-6.svg" alt="ScriptHealth · Windows diagnostics · .NET / Windows">
 
 I set up a .NET solution for Windows diagnostics and maintenance with separate source, test, script and documentation directories.
 
@@ -156,7 +156,7 @@ The solution structure is in place. Diagnostic features still need implementatio
 <details>
 <summary><strong>Nexus · Download manager</strong></summary>
 
-<img width="100%" src="assets/sp313/project-7.svg" alt="Nexus · Download manager · WinUI / DispatcherQueue">
+<img width="100%" src="Assets/sp313/project-7.svg" alt="Nexus · Download manager · WinUI / DispatcherQueue">
 
 I traced a crash to a background download event that updated the interface. Moving that update onto the UI dispatcher let the download finish.
 
@@ -167,7 +167,7 @@ The next test exposed a separate filename issue with missing extensions.
 <details>
 <summary><strong>IT Workshop · Service documentation</strong></summary>
 
-<img width="100%" src="assets/sp313/project-8.svg" alt="IT Workshop · Service documentation · German UI / Project journal">
+<img width="100%" src="Assets/sp313/project-8.svg" alt="IT Workshop · Service documentation · German UI / Project journal">
 
 I designed a German-language journal around the information I need after a repair, from symptoms and equipment to time, cost and results.
 
@@ -177,7 +177,7 @@ The design links troubleshooting notes to a printable service report. The comple
 
 ## Security lab
 
-<img width="100%" src="assets/sp313/tools.svg" alt="Windows, Ubuntu, Azure, PowerShell, Git and .NET">
+<img width="100%" src="Assets/sp313/tools.svg" alt="Windows, Ubuntu, Azure, PowerShell, Git and .NET">
 
 I use TryHackMe and personal virtual machines for red team training. I study Windows permissions, Active Directory and Linux administration, then compare what I observe with host logs and packet captures.
 
