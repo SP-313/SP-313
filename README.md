@@ -1,367 +1,148 @@
-<!-- SP-313 | PERSONAL GITHUB PORTFOLIO -->
-
 <div align="center">
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:000000,40:071426,100:0066FF&height=260&section=header&text=SP-313&fontSize=100&fontColor=00D9FF&animation=fadeIn&fontAlignY=38&desc=CYBER%20INFRASTRUCTURE%20LAB&descAlignY=62&descSize=22"/>
+<img width="100%" alt="SP-313 · Systems Integration &amp; Red Team Lab" src="https://capsule-render.vercel.app/api?type=rect&amp;color=0:100F12,68:330A13,100:940D28&amp;height=158&amp;text=SP-313&amp;fontSize=62&amp;fontColor=FFFFFF&amp;fontAlignY=43&amp;desc=SYSTEMS%20INTEGRATION%20%20%2F%20%20RED%20TEAM%20LAB&amp;descSize=15&amp;descAlignY=73&amp;descColor=FFBCC5" />
 
-# SEYED POURIA KAMALI
+# Seyed Pouria Kamali
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000&color=00D9FF&center=true&vCenter=true&width=750&lines=IT+Systems+Integration;Network+Infrastructure+%26+Cybersecurity;Cloud+Computing+%26+Virtualization;Artificial+Intelligence+%26+Automation;BUILD+%7C+SECURE+%7C+AUTOMATE" />
+**Industrial monitoring · Network troubleshooting · Red team training**
 
-<br>
+North Rhine-Westphalia, Germany &nbsp; / &nbsp; [LinkedIn](https://www.linkedin.com/in/seyed-pouria-kamali-443376183/)
 
-![Profile Views](https://komarev.com/ghpvc/?username=SP-313&label=PROFILE+VIEWS&color=0066FF&style=for-the-badge)
-![Location](https://img.shields.io/badge/LOCATION-GERMANY-101820?style=for-the-badge&logo=googlemaps&logoColor=00D9FF)
-![Status](https://img.shields.io/badge/STATUS-ACTIVE-00C853?style=for-the-badge)
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-CONNECT-0077B5?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/seyed-pouria-kamali-443376183/)
-[![GitHub](https://img.shields.io/badge/GitHub-SP--313-181717?style=for-the-badge&logo=github)](https://github.com/SP-313)
+[Total Safety](#industrial-monitoring) &nbsp; · &nbsp; [Troubleshooting](#troubleshooting) &nbsp; · &nbsp; [Engineering](#engineering-projects) &nbsp; · &nbsp; [Security lab](#security-lab)
 
 </div>
 
----
+I came to IT through industrial safety. At refineries across Europe, I worked on both sides of a monitoring system. I installed cameras and sensors in the field and operated the systems that crews relied on during a shift.
 
-## 01 // SYSTEM IDENTITY
+Today I'm retraining as a **Fachinformatiker für Systemintegration** at IBB in Recklinghausen. I build Windows diagnostic tools, administer Linux infrastructure and study red team techniques in controlled labs.
 
-```console
-sp313@cyberlab:~$ whoami
+## Industrial monitoring
 
-  USER        : Seyed Pouria Kamali
-  CALLSIGN    : SP-313
-  LOCATION    : Germany
-  EDUCATION   : IT Systems Integration
-  INSTITUTE   : IBB
-  FOCUS       : Infrastructure | Security | AI
-  ENVIRONMENT : Windows | Linux | Cloud
-  STATUS      : Learning, Building & Developing
+### Total Safety · Monitoring Systems
+**2020 – January 2026** &nbsp; / &nbsp; Refineries and industrial sites across Europe
 
-sp313@cyberlab:~$ echo "Never stop learning."
-```
+| Responsibility | My work on site |
+| :--- | :--- |
+| **Installation and networking** | Installed cameras and chemical sensors and worked on the network connections between field equipment and monitoring systems. |
+| **System operation and troubleshooting** | Operated monitoring systems, investigated technical problems independently and worked on restoring normal operation. |
+| **Gas monitoring** | Performed gas analysis and monitored conditions during industrial work. |
+| **Safety supervision** | Served on fire watch and safety watch, coordinated assigned personnel and supervised work in progress. |
 
-I am an IT Systems Integration trainee based in Germany,
-passionate about building secure infrastructure, solving
-technical problems and developing intelligent automation systems.
+The most useful habit I brought from the field is to check the entire chain. A technician can see a connected device while the operator still needs a usable signal. I apply the same test to a network service from the user's side.
 
-My work combines practical IT experience with networking,
-system administration, defensive cybersecurity, cloud
-infrastructure and artificial intelligence.
+## Troubleshooting
 
----
+### 01 &nbsp; / &nbsp; Windows 11 · When DNS tests disagree
 
-## 02 // TECHNICAL ARSENAL
+Chrome and Steam lost connectivity while existing sessions in other applications kept working. A reboot restored access but also erased the conditions I needed to investigate.
 
-### Operating Systems
+| Test | Observation |
+| :--- | :--- |
+| Direct DNS lookup | `nslookup` returned an address. |
+| Application request | `curl` failed during name resolution. |
+| Same HTTPS request with the address supplied | The server returned `HTTP 200`. |
+| Recovery | Connectivity returned after I closed MSI Center, restarted two related services and cleared the DNS cache. |
 
-<div align="center">
+**Finding** — The HTTPS path still worked when I supplied the address. Changing several things during recovery left the exact cause open.
 
-<img src="https://skillicons.dev/icons?i=windows,linux,ubuntu,kali&theme=dark"/>
+### 02 &nbsp; / &nbsp; Windows networking · Capturing intermittent UDP failures
 
-<br><br>
+In a separate series of incidents, Windows logged TCP/IP event `4266` even though snapshots showed relatively few UDP endpoints. I built a PowerShell monitoring setup to capture the next failure while it was happening.
 
-![Windows Server](https://img.shields.io/badge/Windows_Server-0078D4?style=for-the-badge&logoColor=white)
-![Ubuntu Server](https://img.shields.io/badge/Ubuntu_Server-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
-![Kali Linux](https://img.shields.io/badge/Kali_Linux-557C94?style=for-the-badge&logo=kalilinux&logoColor=white)
+- Scheduled three tasks to collect network health, UDP endpoint changes and Windows socket traces.
+- Recorded DNS, HTTPS and ping results alongside process and port information.
+- Preserved incident traces, JSONL logs and a SHA-256 file manifest for later review.
 
-</div>
+**Result** — I verified that the monitoring tasks resumed after a restart and captured an incident trace. The evidence let me compare failures across sessions without relying on screenshots alone.
 
-### Programming & Scripting
+### 03 &nbsp; / &nbsp; Azure · From an SSH timeout to a working Linux host
 
-<div align="center">
+I deployed Ubuntu 24.04 on an ARM64 VM. The first SSH attempt timed out before authentication. I checked the destination against the Azure network interface, found that the VM only had a private address and attached a public IP. I then verified SSH access using a key.
 
-<img src="https://skillicons.dev/icons?i=python,powershell,bash,cs,dotnet,mysql&theme=dark"/>
+I disabled direct root and password login over SSH, configured UFW and Fail2ban, and checked the effective SSH settings. A separate Cost Management API query showed which resources generated charges. The VM and P6 disk were on free meters, while the static IPv4 address accrued an hourly charge.
 
-</div>
+<details>
+<summary><strong>04 &nbsp; / &nbsp; Endpoint security · Investigating Defender alerts</strong></summary>
 
-### Development Environment
+I reviewed Controlled Folder Access events for two desktop utilities. I compared the paths in the event log with installed files, checked Authenticode signatures and SHA-256 hashes, and reviewed process and startup entries.
 
-<div align="center">
+One file carried a valid MSI signature. The other was unsigned. I kept the protection in place while investigating why the applications had requested disk access.
 
-<img src="https://skillicons.dev/icons?i=vscode,visualstudio,rider,git,github,md&theme=dark"/>
+</details>
 
-</div>
+<details>
+<summary><strong>05 &nbsp; / &nbsp; Linux services · Verifying VPN connectivity</strong></summary>
 
-### Cloud & Infrastructure
+I checked a Python management panel and its VPN service separately. The panel was responding, but that alone could not confirm a working client connection. I validated the service configuration, checked listening sockets and confirmed that the service accepted traffic from a client. I also verified that the statistics API listened only on the loopback interface.
 
-<div align="center">
+</details>
 
-<img src="https://skillicons.dev/icons?i=azure,nginx,docker,linux&theme=dark"/>
+<details>
+<summary><strong>06 &nbsp; / &nbsp; WinUI · Fixing a crash in Nexus</strong></summary>
 
-<br><br>
+A download event triggered a UI update from a background thread. I moved the UI changes onto the WinUI dispatcher queue and verified that a download completed. The next test exposed a separate filename issue with missing extensions.
 
-![Azure](https://img.shields.io/badge/Microsoft_Azure-0078D4?style=for-the-badge)
-![VMware](https://img.shields.io/badge/VMware-607078?style=for-the-badge&logo=vmware)
-![Hyper-V](https://img.shields.io/badge/Hyper--V-0078D4?style=for-the-badge)
-![VirtualBox](https://img.shields.io/badge/VirtualBox-183A61?style=for-the-badge&logo=virtualbox)
+</details>
 
-</div>
+<details>
+<summary><strong>07 &nbsp; / &nbsp; Hardware · Checking thermal stability after repair</strong></summary>
 
-### Networking & Cybersecurity
+After the vendor replaced a faulty CPU and fan and updated the BIOS, I checked temperatures, clock speed and fan response under a gaming workload. The CPU measured 67 °C at about 5.39 GHz after ten minutes. This was a short post-repair check.
 
-<div align="center">
+</details>
 
-![Cisco](https://img.shields.io/badge/Cisco-049FD9?style=for-the-badge&logo=cisco&logoColor=white)
-![Wireshark](https://img.shields.io/badge/Wireshark-1679A7?style=for-the-badge&logo=wireshark&logoColor=white)
-![TCP/IP](https://img.shields.io/badge/TCP%2FIP-003B70?style=for-the-badge)
-![SSH](https://img.shields.io/badge/SSH-111111?style=for-the-badge&logo=gnometerminal)
-![VPN](https://img.shields.io/badge/VPN-0066FF?style=for-the-badge)
-![UFW](https://img.shields.io/badge/UFW-FIREWALL-CC0000?style=for-the-badge)
-![Fail2Ban](https://img.shields.io/badge/Fail2Ban-SECURITY-222222?style=for-the-badge)
+<details>
+<summary><strong>08 &nbsp; / &nbsp; Retail IT · LED controller recovery and POS setup</strong></summary>
 
-</div>
+**LED display** — After an unauthorized message change, I helped the shop owner regain control, reset access credentials, restored Wi-Fi connectivity and tested the display after a power cycle. I adjusted scroll speed and brightness to improve legibility.
 
-### Artificial Intelligence
+**Olympia K100** — I configured product categories and price look-up codes, corrected an item assignment and reviewed X and Z reports for daily operation.
 
-<div align="center">
+</details>
 
-![OpenAI](https://img.shields.io/badge/OpenAI-111111?style=for-the-badge&logo=openai)
-![Gemini](https://img.shields.io/badge/Gemini-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)
-![Claude](https://img.shields.io/badge/Claude-D97757?style=for-the-badge)
-![Copilot](https://img.shields.io/badge/GitHub_Copilot-181717?style=for-the-badge&logo=githubcopilot)
-![Ollama](https://img.shields.io/badge/Ollama-000000?style=for-the-badge&logo=ollama)
+## Engineering projects
 
-</div>
+### pm-orchestrator &nbsp; / &nbsp; Developer tooling
 
----
+**Python · Git worktrees · MCP · Ollama · VS Code**
 
-## 03 // CORE COMPETENCIES
+I built a local orchestrator to assign coding tasks to specialist agents, keep changes in separate Git worktrees and route results to an independent reviewer. The editor extension and dashboard make it possible to follow work across projects.
 
-| DOMAIN | TECHNICAL FOCUS |
-|:---|:---|
-| System Administration | Windows, Linux, Troubleshooting |
-| Networking | TCP/IP, DNS, DHCP, VLAN, Subnetting |
-| Network Security | Firewalls, VPN, SSH, System Hardening |
-| Virtualization | VMware, Hyper-V, VirtualBox |
-| Cloud Computing | Azure, Virtual Machines, Cloud Networking |
-| Automation | Python, PowerShell, Bash |
-| Database Systems | SQL, MariaDB |
-| Artificial Intelligence | LLMs, AI Agents, Multi-Agent Systems |
-| Development | Git, GitHub, Software Development |
-| IT Documentation | Technical Reports, Testing, Troubleshooting |
+For **v0.3.1**, I tested Python and .NET workflows in parallel, specialist selection and model unloading. The recorded test run passed **54 regression tests and 3 JavaScript tests**. I also worked on recovery for interrupted worktrees.
 
----
+### Black Glass &nbsp; / &nbsp; Windows customization
 
-## 04 // PROJECT LABORATORY
+**C# · WPF · Windows 10 and 11 · English and German UI**
 
-<div align="center">
+I built a desktop interface that detects the Windows version and architecture and previews themes, wallpapers and icons. The first validation pass checked **104 assets** and passed **6 baseline tests and 12 WPF tests**.
 
-![Projects](https://img.shields.io/badge/PROJECT_LAB-ACTIVE-0066FF?style=for-the-badge)
-![Development](https://img.shields.io/badge/DEVELOPMENT-IN_PROGRESS-FF9800?style=for-the-badge)
+The release work focuses on a single offline installer, repair and rollback. Full installation and removal still need end-to-end verification on both Windows versions.
 
-</div>
+### ATLAS &nbsp; / &nbsp; Cloud AI coordination
 
-### PROJECT ATLAS
+**Node.js · SQLite · Server-sent events · Agent Office**
 
-> Cloud-Based Multi-Agent AI Orchestration Platform
+I adapted Agent Office to explore how multiple AI providers can work on a shared task. The prototype stores workflow state in SQLite, streams progress to a 3D office interface and includes controls for restricting paid requests. Live provider and voice workflows still need end-to-end testing.
 
-- Multi-provider AI architecture
-- Agent collaboration and task delegation
-- Automated decision-making workflows
-- Cloud API integration
-- Voice-controlled assistant concept
+### Additional builds
 
-![AI](https://img.shields.io/badge/AI-AGENTS-0066FF?style=flat-square)
-![Cloud](https://img.shields.io/badge/CLOUD-API-00A8E8?style=flat-square)
-![Status](https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-orange?style=flat-square)
+| Project | Current scope |
+| :--- | :--- |
+| **MACHINE** | Built a Python CLI with persistent identity, mission tracking, JSON state and a JSONL event history. Verified startup and status reporting. |
+| **SENTINEL** | Defined a modular security reporting framework, set up a Python environment and documented configuration schemas, architecture decisions and requirements. |
+| **ScriptHealth** | Started a .NET solution for Windows diagnostics and maintenance with separate source, test, script and documentation directories. |
+| **IT Workshop** | Designed a German-language project journal for recording symptoms, equipment, repair steps, time, cost and results. |
+
+## Security lab
+
+**Red team training** is my current security focus. I use TryHackMe and personal virtual machines to study Windows permissions, Active Directory and Linux administration. I also look at what defenders can verify from host logs and network captures.
+
+| Practice area | Environment |
+| :--- | :--- |
+| Network design and packet analysis | Cisco Packet Tracer, Wireshark, VLANs, subnetting, DHCP and DNS |
+| Virtualization | VMware Workstation, Hyper-V, VirtualBox, Windows and Kali Linux |
+| Systems and automation | Ubuntu, Windows 11, PowerShell, Bash, Python, SQL and MariaDB |
 
 ---
 
-### PROJECT SENTINEL
-
-> Modular Defensive Cybersecurity Framework
-
-- Authorized security auditing
-- Network and infrastructure analysis
-- Security assessment modules
-- Modular CLI architecture
-- Automated technical reporting
-
-![Security](https://img.shields.io/badge/SECURITY-DEFENSIVE-red?style=flat-square)
-![Python](https://img.shields.io/badge/PYTHON-DEVELOPMENT-3776AB?style=flat-square)
-![Status](https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-orange?style=flat-square)
-
----
-
-### PROJECT MACHINE
-
-> Local Artificial Intelligence & Automation Platform
-
-- Local language model integration
-- AI-assisted research and development
-- Automated technical workflows
-- Multi-domain knowledge architecture
-- Human approval mechanisms
-
-![AI](https://img.shields.io/badge/AI-LOCAL_MODELS-0066FF?style=flat-square)
-![Automation](https://img.shields.io/badge/AUTOMATION-PYTHON-3776AB?style=flat-square)
-![Status](https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-orange?style=flat-square)
-
----
-
-### PROJECT BLACK GLASS
-
-> Windows Desktop Customization Software
-
-- Windows 10 and Windows 11 customization
-- Dark glass visual design
-- Custom themes and system icons
-- Installer architecture
-- Backup and rollback mechanisms
-
-![Windows](https://img.shields.io/badge/WINDOWS-10_%7C_11-0078D4?style=flat-square)
-![Development](https://img.shields.io/badge/SOFTWARE-CUSTOMIZATION-111111?style=flat-square)
-![Status](https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-orange?style=flat-square)
-
----
-
-### SCRIPT HEALTH
-
-> Windows System Maintenance & Diagnostic Software
-
-- System diagnostics
-- Maintenance automation
-- System health analysis
-- Troubleshooting workflows
-- Windows administration tools
-
-![Windows](https://img.shields.io/badge/PLATFORM-WINDOWS-0078D4?style=flat-square)
-![Status](https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-orange?style=flat-square)
-
----
-
-## 05 // PRACTICAL IT EXPERIENCE
-
-| PROJECT | TASKS | STATUS |
-|:---|:---|:---:|
-| LED Display Recovery | Controller recovery, configuration, network security | Completed |
-| POS System Configuration | Cash register setup, categories, PLU configuration | Completed |
-| Azure Cloud Server | Ubuntu deployment, SSH hardening, firewall configuration | Operational |
-| VPN Infrastructure | Server deployment and encrypted connectivity | Operational |
-| Windows Troubleshooting | Network diagnostics and system maintenance | Ongoing |
-| Virtualization Lab | Windows and Linux virtual environments | Ongoing |
-| Network Simulation | Cisco Packet Tracer and network configuration | Ongoing |
-
----
-
-## 06 // INFRASTRUCTURE ARCHITECTURE
-
-```text
-                    SP-313 INFRASTRUCTURE LAB
-                              |
-             +----------------+----------------+
-             |                |                |
-         LOCAL LAB        CLOUD LAB       DEVELOPMENT
-             |                |                |
-        Windows 11       Microsoft Azure    GitHub
-        Linux VMs        Ubuntu Server      Python
-        VMware           SSH Security       PowerShell
-        Hyper-V          Firewall           AI Agents
-        Networking       VPN Services       Automation
-             |                |                |
-             +----------------+----------------+
-                              |
-                   SECURITY & MONITORING
-```
-
----
-
-## 07 // RESEARCH & LEARNING
-
-- Enterprise IT infrastructure
-- Advanced network administration
-- Active Directory and Windows Server
-- Linux server administration
-- Defensive cybersecurity
-- Cloud infrastructure security
-- Artificial intelligence and LLM integration
-- Multi-agent orchestration
-- Software engineering and automation
-
----
-
-## 08 // EDUCATION
-
-### Fachinformatiker für Systemintegration
-
-**IT Systems Integration Training — IBB, Germany**
-
-Technical focus:
-
-- IT infrastructure planning
-- Network installation and configuration
-- System administration
-- IT security
-- Technical troubleshooting
-- Virtualization
-- IT project documentation
-
-<div align="center">
-
-![GitHub Education](https://img.shields.io/badge/GitHub-Education-181717?style=for-the-badge&logo=github)
-![JetBrains](https://img.shields.io/badge/JetBrains-Education-000000?style=for-the-badge&logo=jetbrains)
-![Azure](https://img.shields.io/badge/Azure-for_Students-0078D4?style=for-the-badge)
-
-</div>
-
----
-
-## 09 // GITHUB TELEMETRY
-
-<div align="center">
-
-<img width="49%" src="https://github-readme-stats.vercel.app/api?username=SP-313&show_icons=true&theme=github_dark&hide_border=true&title_color=00D9FF&icon_color=00D9FF&text_color=FFFFFF&bg_color=0D1117"/>
-
-<img width="49%" src="https://streak-stats.demolab.com?user=SP-313&theme=github-dark-blue&hide_border=true&background=0D1117&ring=00D9FF&fire=0066FF&currStreakLabel=00D9FF"/>
-
-<br>
-
-<img width="60%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=SP-313&layout=compact&theme=github_dark&hide_border=true&title_color=00D9FF&bg_color=0D1117"/>
-
-</div>
-
----
-
-## 10 // ACTIVITY MONITOR
-
-<div align="center">
-
-<img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=SP-313&bg_color=0D1117&color=00D9FF&line=0066FF&point=FFFFFF&area=true&hide_border=true"/>
-
-</div>
-
----
-
-## 11 // CAREER OBJECTIVES
-
-```text
-[01] IT Systems Integration
-[02] Network & System Administration
-[03] Cloud Infrastructure Engineering
-[04] Defensive Cybersecurity
-[05] AI Infrastructure & Automation
-```
-
-My goal is to combine traditional IT infrastructure with
-modern cybersecurity, cloud technologies and intelligent
-automation to build secure, reliable and scalable systems.
-
----
-
-## 12 // ESTABLISH CONNECTION
-
-<div align="center">
-
-[![LinkedIn](https://img.shields.io/badge/LINKEDIN-SEYED_POURIA_KAMALI-0077B5?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/seyed-pouria-kamali-443376183/)
-
-[![GitHub](https://img.shields.io/badge/GITHUB-SP--313-181717?style=for-the-badge&logo=github)](https://github.com/SP-313)
-
-<br>
-
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&pause=1000&color=00D9FF&center=true&vCenter=true&width=650&lines=Knowledge+is+Power.;Security+is+a+Process.;Innovation+Never+Stops.;SP-313+%7C+System+Online." />
-
-### BUILD. SECURE. AUTOMATE. EVOLVE.
-
-**SP-313 © 2026**
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:000000,50:071426,100:0066FF&height=150&section=footer"/>
-
-</div>
+**Based in NRW, Germany** &nbsp; · &nbsp; [Connect on LinkedIn](https://www.linkedin.com/in/seyed-pouria-kamali-443376183/)
